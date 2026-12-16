@@ -16,6 +16,8 @@ services:
     environment:
       LE_EMAIL: ${LETS_ENCRYPT_MAIL}
       CF_DNS_API_TOKEN: ${CLOUDFLARE_TOKEN}
+    command:
+      - --certificatesresolvers.letsencrypt.acme.email=${LE_EMAIL}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./config/:/etc/traefik/:ro
