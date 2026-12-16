@@ -14,7 +14,8 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      LE_EMAIL: ${LE_EMAIL}
+      LE_EMAIL: [[LETS_ENCRYPT_MAIL]]
+      CF_DNS_API_TOKEN: [[CLOUDFLARE_TOKEN]]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./config/:/etc/traefik/:ro
