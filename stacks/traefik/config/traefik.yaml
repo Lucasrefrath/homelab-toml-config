@@ -21,8 +21,10 @@ certificatesResolvers:
     acme:
       email: ${LE_EMAIL}
       storage: /acme.json
-      httpChallenge:
-        entryPoint: web
+      dnsChallenge:
+        provider: cloudflare
+        resolvers:
+          - "1.1.1.1:53"
 
 accessLog:
   format: json
