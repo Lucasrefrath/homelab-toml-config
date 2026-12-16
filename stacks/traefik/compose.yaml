@@ -19,7 +19,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./config/:/etc/traefik/:ro
-      - /appdata/traefik/acme.json:/acme.json
+      - /appdata/traefik/letsencrypt:/letsencrypt
     networks:
       - proxy
 
